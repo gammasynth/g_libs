@@ -288,9 +288,11 @@ func create_new_changelog() -> void:
 		print("AppTool | Warning! There is an existing changelog or local_changelog path! Cancelling create_new_changelog method.")
 		return
 	if new_changelog_file_path.is_empty(): new_changelog_file_path = str(get_project_root() + "changelog.txt")
-	
 	var changelog_file = new_changelog_file_path
 	
+	if not changelog_file.ends_with("changelog.txt"):
+		if not changelog_file.ends_with("/"): changelog_file = str(changelog_file + "/")
+		changelog_file = str(changelog_file + "changelog.txt")
 	
 	if changelog_file.begins_with("res://"): 
 		#changelog_file = ProjectSettings.globalize_path(changelog_file)
@@ -301,6 +303,8 @@ func create_new_changelog() -> void:
 		#DirAccess.remove_absolute(changelog_file)
 		print("AppTool | This project is using changelog_file!")
 		changelog = changelog_file
+	
+	
 	
 	if FileAccess.file_exists(changelog_file):
 		print("AppTool | Warning! There is an existing file at destination changelog file path! Cancelling create_new_changelog method.")
@@ -313,6 +317,7 @@ func create_new_changelog() -> void:
 	var file = FileAccess.open(changelog_file, FileAccess.WRITE_READ)
 	if not file:
 		print("AppTool | Error creating changelog!")
+		print("AppTool | path: " + changelog_file)
 		print(error_string(FileAccess.get_open_error()))
 	file.store_line(str(project_name + " | version changelog"))
 	file.store_line("___")
